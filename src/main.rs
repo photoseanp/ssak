@@ -25,6 +25,7 @@ fn main() {
         "Парсер дифференциального давления",
         "Сравнение фракционной эффективности",
         "Объединение данных датчиков (dCmup/dCmdown)",
+        "Насыпная плотность цилиндра",
         "Настройка папок (вход/выход)",
         "Выход",
     ];
@@ -56,8 +57,9 @@ fn main() {
             3 => tools::diffp_parser::run(&config),
             4 => tools::frac_eff::run(&config),
             5 => tools::sensor_data_merge::run(&config),
-            6 => config::configure_paths(&mut config),
-            7 => break,
+            6 => tools::bulk_density::run(),
+            7 => config::configure_paths(&mut config),
+            8 => break,
             _ => {}
         }
 
